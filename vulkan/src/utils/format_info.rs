@@ -120,6 +120,12 @@ pub fn vk_format_get_transfer(vk_format: vk::Format) -> Transfer {
     if format_name.contains("_SSCALED") {
         return Transfer::SSCALED;
     }
+    if format_name.contains("_SFLOAT") {
+        return Transfer::SFLOAT;
+    }
+    if format_name.contains("_UFLOAT") {
+        return Transfer::UFLOAT;
+    }
     Transfer::UNKNOWN
 }
 
@@ -174,5 +180,8 @@ mod tests {
         let transfer =
             vk_format_get_transfer(vk::Format::G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16);
         assert_eq!(Transfer::UNORM, transfer);
+        let transfer =
+            vk_format_get_transfer(vk::Format::R16G16B16A16_SFLOAT);
+        assert_eq!(Transfer::SFLOAT, transfer);
     }
 }
